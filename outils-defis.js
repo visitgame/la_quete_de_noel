@@ -1,14 +1,11 @@
 "use strict";
-const MISS_QUESTIONS=[
- ["Qui est Miss France 1998 ?",["Sophie Thalmann","Sylvie Tellier","Cindy Fabre"],0],
- ["En quelle année Sylvie Tellier a-t-elle porté le titre de Miss France ?",["1998","2002","2022"],1],
- ["Quelle région représentait Diane Leyre, Miss France 2022 ?",["Île-de-France","Alsace","Martinique"],0],
- ["Qui a été sacrée Miss France 2024 ?",["Indira Ampiot","Ève Gilles","Angélique Angarni-Filopon"],1],
- ["Quel territoire représentait Angélique Angarni-Filopon, Miss France 2025 ?",["Corse","Martinique","Guadeloupe"],1]
-];
+const MISS_QUESTIONS=[["Histoire","Le mur de Berlin est tombé en quelle année ?",["1979","1985","1989"],2,"2026"],["Art","Sous quel nom connaît-on aussi La Joconde ?",["Mona Lisa","La Belle Ferronnière","La Dame à l’hermine"],0,"2026"],["Littérature","À quel écrivain doit-on Vingt mille lieues sous les mers ?",["Alexandre Dumas","Jules Verne","Victor Hugo"],1,"2026"],["Cinéma","Quel Disney est sorti en premier ?",["Peter Pan","La Petite Sirène","Blanche-Neige et les Sept Nains"],2,"2026"],["Géographie","Quel désert occupe la plus grande surface sur Terre ?",["L’Antarctique","Le Sahara","Le Gobi"],0,"2026"],["Histoire","Quelle invention marque traditionnellement la fin de la Préhistoire ?",["La roue","L’écriture","L’imprimerie"],1,"2026"],["Mythologie","Quel dieu n’appartient pas à la mythologie égyptienne ?",["Anubis","Osiris","Apollon"],2,"2026"],["Art","Quel artiste est associé au fameux « bleu Klein » ?",["Yves Klein","Claude Monet","Henri Matisse"],0,"2026"],["Histoire","Quel monument parisien a été inauguré pour l’Exposition universelle de 1889 ?",["Le Sacré-Cœur","La tour Eiffel","La pyramide du Louvre"],1,"2027"],["Culture générale","Sur le drapeau de l’Union européenne, on compte combien d’étoiles ?",["27","15","12"],2,"2027"],["Sciences","La pieuvre a huit bras, mais combien de cœurs ?",["Trois","Deux","Un"],0,"2027"],["Sciences","Peut-on entendre un son qui traverse uniquement le vide ?",["Oui","Non"],1,"2027"],["Français","Quelle expression emploie-t-on quand on découvre enfin un secret ?",["Mettre les pieds dans le plat","Tourner autour du pot","Découvrir le pot aux roses"],2,"2027"],["Logique","En pleine course, tu dépasses la personne classée deuxième. Quelle place prends-tu ?",null,"La deuxième place.","2027"],["Logique","Six machines identiques font six objets en six minutes. Combien de temps faut-il à douze de ces machines pour faire douze objets en parallèle ?",null,"6 minutes : chaque machine réalise un objet en 6 minutes.","2027"],["Calcul","Un pull à 100 € est soldé à −20 %. Le nouveau prix augmente ensuite de 25 %. Quel est le prix final ?",null,"100 € : 100 × 0,8 = 80, puis 80 × 1,25 = 100.","2027"]];
 function missFiche(){
- return '<ol>'+MISS_QUESTIONS.map(([q,options])=>'<li><b>'+esc(q)+'</b><br>'+options.map((a,i)=>'ABC'[i]+'. '+esc(a)).join(' · ')+'</li>').join('')+'</ol>'+
- '<details><summary>Corrigé (gardez-le pour vous)</summary><ol>'+MISS_QUESTIONS.map(([,options,n])=>'<li>'+esc(options[n])+'</li>').join('')+'</ol></details>';
+ const questions=MISS_QUESTIONS.map(([theme,q,options],i)=>`<li><label style="display:flex;align-items:baseline;gap:.45rem"><input type="checkbox" data-quiz-choice="${i}" style="width:auto;margin:0"><span><small>${esc(theme)}</small><br><b>${esc(q)}</b></span></label>${options?`<div>${options.map((a,n)=>"ABC"[n]+". "+esc(a)).join(" · ")}</div>`:""}</li>`).join("");
+ const answers=MISS_QUESTIONS.map(([,q,options,n,year],i)=>`<li data-quiz-answer="${i}">${esc(options?"ABC"[n]+". "+options[n]:n)} <small>(édition ${esc(year)})</small></li>`).join("");
+ return `<section data-quiz-bank><h3>16 questions au choix</h3><p data-quiz-count aria-live="polite">0 / 5 choisies</p><button class="secondary" type="button" data-quiz-reset>Effacer la sélection</button><ol>${questions}</ol>
+ <details><summary>Corrigé (gardez-le pour vous)</summary><p>Cochez des questions pour n’afficher ici que leurs réponses.</p><ol>${answers}</ol></details>
+ <p class="subtle">D’après les tests TF1 <a href="https://www.tf1info.fr/culture/quiz-miss-france-2026-et-vous-quelle-note-auriez-vous-obtenue-au-test-de-culture-generale-2406229.html">2026</a> et <a href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-comme-une-miss-passez-le-quiz-de-culture-generale-22495946.html">2027</a> ; questions reformulées ou adaptées.</p></section>`;
 }
 function outilDefi(key){
  const d=DEFIS[key];if(!d)return "";
@@ -35,6 +32,20 @@ function audioDB(mode,operation){
 }
 function brancherOutils(){
  document.querySelectorAll(".fiche-defi").forEach(panel=>{
+  const bank=panel.querySelector("[data-quiz-bank]");
+  if(bank){
+   const choices=[...bank.querySelectorAll("[data-quiz-choice]")];
+   const sync=()=>{
+    const checked=choices.filter(box=>box.checked);
+    const ids=new Set(checked.map(box=>box.dataset.quizChoice));
+    choices.forEach(box=>{box.disabled=checked.length>=5&&!box.checked});
+    bank.querySelector("[data-quiz-count]").textContent=checked.length+" / 5 choisies";
+    bank.querySelectorAll("[data-quiz-answer]").forEach(answer=>{answer.hidden=checked.length>0&&!ids.has(answer.dataset.quizAnswer)});
+   };
+   choices.forEach(box=>{box.onchange=sync});
+   bank.querySelector("[data-quiz-reset]").onclick=()=>{choices.forEach(box=>{box.checked=false});sync()};
+   sync();
+  }
   const output=panel.querySelector("[data-time]");
   const btn=panel.querySelector("[data-chrono]");
   if(btn){
