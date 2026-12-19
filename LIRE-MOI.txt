@@ -1,39 +1,10 @@
-LE MARCHÉ DES DOUDOUS · Mise à jour des défis
-===========================================
+Remplacer seulement defis.js et mise-a-jour.js au même endroit
+qu’index.html sur GitHub, puis cliquer sur Commit changes.
+Ce ZIP s’applique après le correctif complet à six fichiers.
+Ne réinstaller aucun ancien correctif par-dessus cette mise à jour.
 
-Ce ZIP réunit les deux correctifs pour la version à 29 doudous.
-Sur GitHub, remplacez les six fichiers suivants, à côté de index.html :
-  app.js, maitre.js, style.css, mise-a-jour.js, defis.js, outils-defis.js.
-Ne déposez pas le ZIP tel quel. Ne remplacez pas puzzles.js ni audio/.
-Ne réappliquez pas les anciens ZIP après ce correctif complet.
-Une fois le site mis à jour, actualisez la page joueur et maitre.html sur
-vos deux téléphones. Utilisez une nouvelle équipe pour la vraie partie :
-les anciens essais restent enregistrés et les barèmes ont changé.
-Aucun QR à réimprimer si l’adresse de votre site reste la même.
+Les QR, les énigmes, les niveaux et les autres défis ne changent pas.
+Vérifier sur maitre.html dans « Voir les 11 fiches et tester les sons ».
 
-DÉFIS ET TICKETS
-Facile (1) : tour de gobelets, chocolat chaud à l’aveugle,
-  ballon en l’air, figures d’acrosport (poses au sol).
-Moyen (2) : quiz Camille et Maylis, cris d’animaux, bilboquet-kiki,
-  quiz de culture générale, photos de bébé.
-Difficile (3) : puzzle chronométré, finis les paroles en rythme.
-
-Le même fragment donne toujours le même défi, le même niveau et le même
-nombre de tickets, peu importe le doudou. La phrase et les 30 QR (départ
-compris) ne changent pas.
-
-À TESTER AVANT LE JEU
-- La tour : tous les gobelets, 60 secondes, la tour tient 3 secondes.
-  Le joueur voit « Facile » et les maîtres du jeu donnent 1 ticket.
-- Le ballon : ballon en l’air 20 secondes en équipe, deux essais.
-- Le chocolat : dégustation assise, tiède, avec ingrédients vérifiés.
-  En cas de doute ou d’allergie, remplacez par les indices de la fiche.
-- Le quiz : dans maitre.html, « Voir les 11 fiches et tester les sons »,
-  puis « Quiz de culture générale ». Cochez 5 questions parmi 16 :
-  le corrigé affiche leurs réponses. Réussite : 3/5. Le corrigé reste
-  sur votre téléphone. « Effacer la sélection » prépare le tour suivant.
-- Si l’Ours blanc a déjà donné son fragment, le Chat noir reste grisé
-  comme avant ; il n’y a pas de deuxième défi pour ce fragment.
-
-PHRASE FINALE
-Même en hiver et sous la tempête, Longeville avec Camille et Maylis, c’est super !
+Camille et Maylis : noter votre nombre de voyages sur votre fiche privée.
+Pour le chocolat : le groupe prépare à froid et vous chauffez après le jeu.

@@ -5,7 +5,7 @@ for(const toy of NEW_DOUDOUS) if(!DOUDOUS.some(p=>p.id===toy.id)) DOUDOUS.push(t
 const FRAGMENTS_29 = {"EL":"Même","LP":"en hiver","CH":"et sous","PN":"la tempête,","OR":"Longeville","KC":"avec","TG":"Camille","CN":"et","RN":"Maylis,","GF":"c’est","DI":"super !"};
 const ALTERNATES_29 = {"MN":"PN","RI":"LP","LO":"EL","RO":"OR","OB":"CH","PA":"KC","BO":"TG","LA":"GF","LV":"CN","FR":"RN","CO":null,"RX":null,"KU":"TG","CI":"LP","HJ":"DI"};
 const CHALLENGE_KEYS_29 = {"EL":"nous","LP":"cris","CH":"puzzle","PN":"gobelets","OR":"bilboquet","KC":"chaud","TG":"miss","CN":"ballon","RN":"acro","GF":"paroles","DI":"bebe"};
-const CHALLENGE_TITLES_29 = {"nous":"🎙️ Quiz Camille et Maylis","cris":"🔊 Qui fait ce bruit ?","puzzle":"🧩 Puzzle de logique","gobelets":"🥤 La tour de gobelets","bilboquet":"🎯 Bilboquet-kiki","chaud":"☕ Chocolat chaud à l’aveugle","miss":"👑 Quiz de culture générale","ballon":"🎈 Ballon en l’air","acro":"🤸 Figures d’acrosport","paroles":"🎤 Finis les paroles : La Chanson du caca","bebe":"👶 Qui est ce bébé ?"};
+const CHALLENGE_TITLES_29 = {"nous":"🎙️ Quiz Camille et Maylis","cris":"🔊 Qui fait ce bruit ?","puzzle":"🧩 Puzzle de logique","gobelets":"🥤 La tour de gobelets","bilboquet":"🎯 Bilboquet-kiki","chaud":"☕ Le chocolat chaud en équipe","miss":"👑 Quiz de culture générale","ballon":"🎈 Le parcours du ballon","acro":"🤸 Figures d’acrosport","paroles":"🎤 Finis les paroles : La Chanson du caca","bebe":"👶 Qui est ce bébé ?"};
 const CHALLENGE_LEVELS_29 = {"nous":"moyen","cris":"moyen","puzzle":"difficile","gobelets":"facile","bilboquet":"moyen","chaud":"facile","miss":"moyen","ballon":"facile","acro":"facile","paroles":"difficile","bebe":"moyen"};
 ORDER.splice(0,ORDER.length,...Object.keys(FRAGMENTS_29));
 for(const p of DOUDOUS){
